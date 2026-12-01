@@ -116,6 +116,7 @@ func AsCloudEvent(event CDEventReader) (*cloudevents.Event, error) {
 	ce.SetSource(event.GetSource())
 	ce.SetSubject(event.GetSubjectId())
 	ce.SetType(event.GetType().String())
+	ce.SetTime(event.GetTimestamp())
 	err = ce.SetData(cloudevents.ApplicationJSON, event)
 	return &ce, err
 }

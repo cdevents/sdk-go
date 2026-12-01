@@ -274,6 +274,9 @@ func TestAsCloudEvent(t *testing.T) {
 			if d := cmp.Diff(tc.event.GetType().String(), ce.Context.GetType()); d != "" {
 				t.Errorf("args: diff(-want,+got):\n%s", d)
 			}
+			if d := cmp.Diff(tc.event.GetTimestamp(), ce.Context.GetTime()); d != "" {
+				t.Errorf("args: diff(-want,+got):\n%s", d)
+			}
 			err = ce.DataAs(payloadReceiver)
 			if err != nil {
 				t.Fatalf("somehow cannot unmarshal test event %v, %v", ce, err)
